@@ -2,7 +2,7 @@
 
 **MachSense AI** adalah aplikasi web untuk memperkirakan apakah kondisi mesin tergolong **Normal** atau **Gagal**. Masukkan kualitas produk, dua suhu, putaran, torsi, dan lama pemakaian alat. Aplikasi membandingkan keputusan tiga model dan menunjukkan parameter mana yang paling memengaruhi skor.
 
-**Demo langsung** · Menunggu publikasi GitHub Pages.
+**Demo langsung** · [![Live Demo](https://img.shields.io/badge/Live_Demo-MachSense_AI-009688?style=for-the-badge&logo=github)](https://aryagusti1141-commits.github.io/MachSense-AI-UAP/).
 
 ![Dari 39 kegagalan pada data uji, FT-Transformer mendeteksi 28 dan melewatkan 11. Enam dari 34 alarm merupakan alarm palsu.](reports/readme/deteksi.png)
 
@@ -23,15 +23,15 @@ Data yang digunakan bersifat sintetis. Aplikasi mengklasifikasikan satu kondisi 
 3. Pilih **Lihat pengaruh & simulasi**. Pada contoh 8027, pilih **Keausan**, masukkan `115`, lalu tekan **Coba simulasi**. Lima input lainnya tetap.
 4. Buka **Evaluasi**. Pilih satu model pada bagian **Matriks konfusi** untuk membandingkan berapa banyak kasus yang dikenali atau terlewat.
 
-| Masukan | Maknanya | Contoh 8001 | Contoh 8027 |
-| --- | --- | ---: | ---: |
-| Kualitas produk | L rendah, M sedang, H tinggi | M | L |
-| Suhu udara | Suhu lingkungan dalam Kelvin | 300,8 | 300,7 |
-| Suhu proses | Suhu ketika mesin bekerja dalam Kelvin | 312 | 311,9 |
-| Putaran | Jumlah putaran per menit (rpm) | 1443 | 1399 |
-| Torsi | Besarnya gaya putar dalam N·m | 53,3 | 50,2 |
-| Keausan | Lama pemakaian alat dalam menit | 151 | 222 |
-| **Hasil ketiga model** | | **Normal** | **Gagal** |
+| Masukan                | Maknanya                               | Contoh 8001 | Contoh 8027 |
+| ---------------------- | -------------------------------------- | ----------: | ----------: |
+| Kualitas produk        | L rendah, M sedang, H tinggi           |           M |           L |
+| Suhu udara             | Suhu lingkungan dalam Kelvin           |       300,8 |       300,7 |
+| Suhu proses            | Suhu ketika mesin bekerja dalam Kelvin |         312 |       311,9 |
+| Putaran                | Jumlah putaran per menit (rpm)         |        1443 |        1399 |
+| Torsi                  | Besarnya gaya putar dalam N·m          |        53,3 |        50,2 |
+| Keausan                | Lama pemakaian alat dalam menit        |         151 |         222 |
+| **Hasil ketiga model** |                                        |  **Normal** |   **Gagal** |
 
 Untuk angka desimal, gunakan koma atau titik. Ketik `1400` untuk seribu empat ratus putaran. Jika aplikasi memperingatkan bahwa nilai berada di luar rentang data latih, periksa angka dan satuannya.
 
@@ -52,13 +52,13 @@ Grafik pengaruh memakai **metode Shapley dengan satu acuan**. Aplikasi membandin
 
 ## Isi dashboard
 
-| Menu | Kegunaan |
-| --- | --- |
-| Ringkasan | Melihat model utama, perbandingan performa, jumlah deteksi, dan visualisasi motor. |
-| Prediksi | Menguji contoh atau angka sendiri, membaca pengaruh parameter, dan mencoba simulasi. |
-| Evaluasi | Membandingkan metrik, mengganti model di matriks konfusi, serta mengunduh hasil dalam CSV. |
-| Dataset | Melihat sumber data, pembagian data, dan rentang fitur. |
-| Riwayat | Membuka kembali, mengunduh, atau menghapus hingga 50 prediksi terakhir pada browser yang sama. |
+| Menu      | Kegunaan                                                                                       |
+| --------- | ---------------------------------------------------------------------------------------------- |
+| Ringkasan | Melihat model utama, perbandingan performa, jumlah deteksi, dan visualisasi motor.             |
+| Prediksi  | Menguji contoh atau angka sendiri, membaca pengaruh parameter, dan mencoba simulasi.           |
+| Evaluasi  | Membandingkan metrik, mengganti model di matriks konfusi, serta mengunduh hasil dalam CSV.     |
+| Dataset   | Melihat sumber data, pembagian data, dan rentang fitur.                                        |
+| Riwayat   | Membuka kembali, mengunduh, atau menghapus hingga 50 prediksi terakhir pada browser yang sama. |
 
 ## Sumber data
 
@@ -74,12 +74,12 @@ Berkas [ai4i2020.csv](data/ai4i2020.csv) berisi 10.000 pengamatan sintetis denga
 
 UDI adalah nomor pengamatan. Proyek membagi data menurut urutan UDI. Setiap pengamatan beserta variasinya hanya masuk ke satu bagian. Kolom Normal dan Gagal sudah mencakup data tambahan.
 
-| Bagian | UDI sumber | Asli | Tambahan | Normal | Gagal | Total |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Latih | 1–6.000 | 6.000 | 10.000 | 15.315 | 685 | 16.000 |
-| Validasi | 6.001–8.000 | 2.000 | 0 | 1.955 | 45 | 2.000 |
-| Uji | 8.001–10.000 | 2.000 | 0 | 1.961 | 39 | 2.000 |
-| **Total** | | **10.000** | **10.000** | **19.231** | **769** | **20.000** |
+| Bagian    | UDI sumber   |       Asli |   Tambahan |     Normal |   Gagal |      Total |
+| --------- | ------------ | ---------: | ---------: | ---------: | ------: | ---------: |
+| Latih     | 1–6.000      |      6.000 |     10.000 |     15.315 |     685 |     16.000 |
+| Validasi  | 6.001–8.000  |      2.000 |          0 |      1.955 |      45 |      2.000 |
+| Uji       | 8.001–10.000 |      2.000 |          0 |      1.961 |      39 |      2.000 |
+| **Total** |              | **10.000** | **10.000** | **19.231** | **769** | **20.000** |
 
 Data **latih** membantu model mengenali pola. Data **validasi** dipakai untuk memilih konfigurasi, ambang dan model utama. Data **uji** dipakai setelah pilihan tersebut ditetapkan.
 
@@ -90,14 +90,14 @@ Model menerima **12 fitur**. Lima angka pengukuran dilengkapi empat nilai turuna
 <details>
 <summary>Lihat cara menghitung 12 fitur dari enam masukan</summary>
 
-| Kelompok | Jumlah | Isi atau perhitungan |
-| --- | ---: | --- |
-| Pengukuran langsung | 5 | Suhu udara, suhu proses, putaran, torsi, keausan |
-| Selisih suhu | 1 | Suhu proses − suhu udara |
-| Daya mekanis (watt) | 1 | Torsi × putaran × 2π / 60 |
-| Beban keausan | 1 | Torsi × keausan |
-| Interaksi putaran | 1 | Putaran × keausan |
-| Kualitas | 3 | Satu kolom per tipe. Produk M menjadi L = 0, M = 1, H = 0 |
+| Kelompok            | Jumlah | Isi atau perhitungan                                      |
+| ------------------- | -----: | --------------------------------------------------------- |
+| Pengukuran langsung |      5 | Suhu udara, suhu proses, putaran, torsi, keausan          |
+| Selisih suhu        |      1 | Suhu proses − suhu udara                                  |
+| Daya mekanis (watt) |      1 | Torsi × putaran × 2π / 60                                 |
+| Beban keausan       |      1 | Torsi × keausan                                           |
+| Interaksi putaran   |      1 | Putaran × keausan                                         |
+| Kualitas            |      3 | Satu kolom per tipe. Produk M menjadi L = 0, M = 1, H = 0 |
 
 Ketiga model memakai urutan fitur yang sama. TabNet dan FT-Transformer menggunakan transformasi yang tersimpan di `models/preproses_nn.joblib`. XGBoost memakai fitur tanpa standardisasi.
 
@@ -119,12 +119,12 @@ Sebelum augmentasi, 255 dari 6.000 pengamatan latih berlabel Gagal (4,25%). Kela
 
 Garis di tengah kotak menunjukkan median, yaitu nilai tengah setelah data diurutkan. Kotak berisi separuh data di bagian tengah.
 
-| Median | Normal | Gagal |
-| --- | ---: | ---: |
-| Putaran (rpm) | 1.509 | 1.362 |
-| Torsi (N·m) | 39,7 | 53,0 |
-| Keausan (menit) | 108 | 147 |
-| Selisih suhu (K) | 9,5 | 8,6 |
+| Median           | Normal | Gagal |
+| ---------------- | -----: | ----: |
+| Putaran (rpm)    |  1.509 | 1.362 |
+| Torsi (N·m)      |   39,7 |  53,0 |
+| Keausan (menit)  |    108 |   147 |
+| Selisih suhu (K) |    9,5 |   8,6 |
 
 Torsi dan keausan cenderung lebih tinggi pada kelompok Gagal. Kedua kelompok masih memiliki rentang yang tumpang tindih. Karena itu, angka seperti 147 menit tidak bisa dijadikan batas kerusakan untuk semua mesin.
 
@@ -171,7 +171,7 @@ Menurunkan ambang dari 0,5 menjadi sekitar 0,149 menambah jumlah kasus validasi 
 
 ![Loss pelatihan dan AP validasi TabNet. AP terbaik tercatat pada putaran pelatihan ke-47.](reports/06_training_tabnet.png)
 
-Satu *epoch* berarti satu putaran belajar menggunakan data latih. Grafik kiri menunjukkan besar kesalahan selama proses belajar. Grafik kanan menunjukkan AP pada data validasi. TabNet mencapai AP terbaik 75,92% pada epoch ke-47 dengan bobot kelas gagal sekitar 4,73.
+Satu _epoch_ berarti satu putaran belajar menggunakan data latih. Grafik kiri menunjukkan besar kesalahan selama proses belajar. Grafik kanan menunjukkan AP pada data validasi. TabNet mencapai AP terbaik 75,92% pada epoch ke-47 dengan bobot kelas gagal sekitar 4,73.
 
 ![Matriks validasi TabNet. Sebanyak 29 kegagalan terdeteksi, 16 terlewat dan 4 alarm palsu.](reports/07_confusion_matrix_tabnet.png)
 
@@ -198,11 +198,11 @@ Dari 2.000 kasus uji, 1.961 berlabel Normal dan 39 berlabel Gagal. Model yang se
 
 ![Perbandingan akurasi, precision, recall, F1 dan AP pada 2.000 data uji. FT-Transformer unggul pada F1 dan AP.](reports/11_perbandingan_model.png)
 
-| Model | AP validasi | AP uji | Akurasi uji | Precision | Recall | F1 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **FT-Transformer** | **82,55%** | **80,11%** | **99,15%** | **82,35%** | **71,79%** | **76,71%** |
-| XGBoost | 81,27% | 78,58% | 98,70% | 65,12% | 71,79% | 68,29% |
-| TabNet | 75,92% | 71,33% | 98,95% | 82,14% | 58,97% | 68,66% |
+| Model              | AP validasi |     AP uji | Akurasi uji |  Precision |     Recall |         F1 |
+| ------------------ | ----------: | ---------: | ----------: | ---------: | ---------: | ---------: |
+| **FT-Transformer** |  **82,55%** | **80,11%** |  **99,15%** | **82,35%** | **71,79%** | **76,71%** |
+| XGBoost            |      81,27% |     78,58% |      98,70% |     65,12% |     71,79% |     68,29% |
+| TabNet             |      75,92% |     71,33% |      98,95% |     82,14% |     58,97% |     68,66% |
 
 **Precision** menjawab berapa banyak alarm yang benar. **Recall** menjawab berapa banyak kegagalan yang ditemukan. **F1** merangkum keseimbangan keduanya. Ketiga metrik tersebut memakai Gagal sebagai kelas positif.
 
@@ -212,11 +212,11 @@ Dari 2.000 kasus uji, 1.961 berlabel Normal dan 39 berlabel Gagal. Model yang se
 
 Baca gambar dari **baris** untuk kondisi sebenarnya, lalu **kolom** untuk keputusan model. Kotak kiri bawah adalah kegagalan yang diprediksi Normal. Kotak kanan atas adalah kondisi normal yang memicu alarm.
 
-| Model | Ambang | Normal benar | Alarm palsu | Gagal terlewat | Gagal terdeteksi |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| FT-Transformer | 0,407228 | 1.955 | 6 | 11 | 28 |
-| XGBoost | 0,148986 | 1.946 | 15 | 11 | 28 |
-| TabNet | 0,890990 | 1.956 | 5 | 16 | 23 |
+| Model          |   Ambang | Normal benar | Alarm palsu | Gagal terlewat | Gagal terdeteksi |
+| -------------- | -------: | -----------: | ----------: | -------------: | ---------------: |
+| FT-Transformer | 0,407228 |        1.955 |           6 |             11 |               28 |
+| XGBoost        | 0,148986 |        1.946 |          15 |             11 |               28 |
+| TabNet         | 0,890990 |        1.956 |           5 |             16 |               23 |
 
 **FT-Transformer** menemukan 28 dari 39 kegagalan, sama banyaknya dengan XGBoost, dengan sembilan alarm palsu lebih sedikit. TabNet menghasilkan satu alarm palsu lebih sedikit daripada FT-Transformer, tetapi melewatkan lima kegagalan lebih banyak. FT-Transformer dipilih berdasarkan AP validasi dan juga mencatat F1 uji tertinggi.
 
@@ -298,24 +298,24 @@ Pastikan demo dapat dibuka dari jendela samaran sebelum tautannya dikumpulkan.
 
 ## Struktur proyek dan pengujian
 
-| Lokasi | Isi |
-| --- | --- |
-| `MachSense_AI.ipynb` | Pengolahan data, pelatihan, perbandingan, dan uji integrasi. |
-| `data/`, `models/`, `reports/` | Data, bobot model dan prapemrosesan, serta hasil evaluasi. |
-| `backend.py` | Layanan Flask untuk status, evaluasi, prediksi dan perhitungan skor gabungan. |
-| `static/` | Halaman, gaya, animasi, dan kode JavaScript yang digunakan Flask. |
-| `docs/` | Versi statis untuk GitHub Pages, termasuk bobot hasil ekspor. |
-| `tools/`, `tests/` | Pembuatan versi statis dan pengujian otomatis. |
+| Lokasi                         | Isi                                                                           |
+| ------------------------------ | ----------------------------------------------------------------------------- |
+| `MachSense_AI.ipynb`           | Pengolahan data, pelatihan, perbandingan, dan uji integrasi.                  |
+| `data/`, `models/`, `reports/` | Data, bobot model dan prapemrosesan, serta hasil evaluasi.                    |
+| `backend.py`                   | Layanan Flask untuk status, evaluasi, prediksi dan perhitungan skor gabungan. |
+| `static/`                      | Halaman, gaya, animasi, dan kode JavaScript yang digunakan Flask.             |
+| `docs/`                        | Versi statis untuk GitHub Pages, termasuk bobot hasil ekspor.                 |
+| `tools/`, `tests/`             | Pembuatan versi statis dan pengujian otomatis.                                |
 
 <details>
 <summary>API Flask dan contoh masukan</summary>
 
-| Metode | Alamat | Kegunaan |
-| --- | --- | --- |
-| GET | `/api/status` | Memeriksa kesiapan model |
-| GET | `/api/evaluasi` | Membaca hasil evaluasi |
-| POST | `/api/prediksi` | Mengirim satu objek seperti contoh di bawah |
-| POST | `/api/skor-batch` | Mengirim daftar berisi 1–64 objek untuk menghitung kontribusi |
+| Metode | Alamat            | Kegunaan                                                      |
+| ------ | ----------------- | ------------------------------------------------------------- |
+| GET    | `/api/status`     | Memeriksa kesiapan model                                      |
+| GET    | `/api/evaluasi`   | Membaca hasil evaluasi                                        |
+| POST   | `/api/prediksi`   | Mengirim satu objek seperti contoh di bawah                   |
+| POST   | `/api/skor-batch` | Mengirim daftar berisi 1–64 objek untuk menghitung kontribusi |
 
 ```json
 {
