@@ -2,7 +2,7 @@
 
 **MachSense AI** adalah aplikasi web untuk memperkirakan apakah kondisi mesin tergolong **Normal** atau **Gagal**. Masukkan kualitas produk, dua suhu, putaran, torsi, dan lama pemakaian alat. Aplikasi membandingkan keputusan tiga model dan menunjukkan parameter mana yang paling memengaruhi skor.
 
-**Demo langsung** · [![Live Demo](https://img.shields.io/badge/Live_Demo-MachSense_AI-009688?style=for-the-badge&logo=github)](https://aryagusti1141-commits.github.io/MachSense-AI-UAP/).
+[![Live Demo](https://img.shields.io/badge/Live_Demo-MachSense_AI-009688?style=for-the-badge&logo=github)](https://aryagusti1141-commits.github.io/MachSense-AI-UAP/)
 
 ![Dari 39 kegagalan pada data uji, FT-Transformer mendeteksi 28 dan melewatkan 11. Enam dari 34 alarm merupakan alarm palsu.](reports/readme/deteksi.png)
 
