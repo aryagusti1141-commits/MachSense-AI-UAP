@@ -1,0 +1,5 @@
+Dataset,Jumlah Data,Jumlah Fitur,Average Precision
+Sebelum augmentasi,6000,8,0.6991005893532833
+Sebelum augmentasi,6000,12,0.7944425751779381
+Sesudah augmentasi,16000,8,0.6920795987291052
+Sesudah augmentasi,16000,12,0.8083753272019167

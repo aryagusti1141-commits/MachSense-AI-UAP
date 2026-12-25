@@ -1,0 +1,47 @@
+{
+    "nama_model": "TabNet",
+    "fitur": [
+        "suhu_udara",
+        "suhu_proses",
+        "putaran",
+        "torsi",
+        "keausan",
+        "selisih_suhu",
+        "daya",
+        "beban_keausan",
+        "interaksi_putaran",
+        "kualitas_L",
+        "kualitas_M",
+        "kualitas_H"
+    ],
+    "threshold": 0.8909896612167358,
+    "bobot_gagal": 4.728389179580784,
+    "epoch_terbaik": 47,
+    "parameter": {
+        "n_d": 16,
+        "n_a": 16,
+        "n_steps": 3,
+        "learning_rate": 0.02,
+        "batch_size": 1024,
+        "max_epochs": 60,
+        "patience": 12
+    },
+    "metrik_validasi": {
+        "Accuracy": 0.99,
+        "Precision": 0.8787878787878788,
+        "Recall": 0.6444444444444445,
+        "F1-Score": 0.7435897435897436,
+        "Average Precision": 0.7591509214808865
+    },
+    "confusion_matrix": [
+        [
+            1951,
+            4
+        ],
+        [
+            16,
+            29
+        ]
+    ],
+    "preproses": "preproses_nn.joblib"
+}

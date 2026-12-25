@@ -1,0 +1,50 @@
+{
+    "nama_model": "FT-Transformer",
+    "fitur": [
+        "suhu_udara",
+        "suhu_proses",
+        "putaran",
+        "torsi",
+        "keausan",
+        "selisih_suhu",
+        "daya",
+        "beban_keausan",
+        "interaksi_putaran",
+        "kualitas_L",
+        "kualitas_M",
+        "kualitas_H"
+    ],
+    "parameter": {
+        "n_cont_features": 12,
+        "cat_cardinalities": [],
+        "d_out": 1,
+        "n_blocks": 2,
+        "d_block": 32,
+        "attention_n_heads": 4,
+        "attention_dropout": 0.1,
+        "ffn_d_hidden_multiplier": 2.0,
+        "ffn_dropout": 0.1,
+        "residual_dropout": 0.0
+    },
+    "threshold": 0.40722766518592834,
+    "bobot_gagal": 1.0,
+    "epoch_terbaik": 29,
+    "metrik_validasi": {
+        "Accuracy": 0.991,
+        "Precision": 0.8857142857142857,
+        "Recall": 0.6888888888888889,
+        "F1-Score": 0.775,
+        "Average Precision": 0.8255134993565338
+    },
+    "confusion_matrix": [
+        [
+            1951,
+            4
+        ],
+        [
+            14,
+            31
+        ]
+    ],
+    "preproses": "preproses_nn.joblib"
+}

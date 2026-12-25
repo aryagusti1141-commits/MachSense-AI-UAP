@@ -1,0 +1,15 @@
+[project]
+name = "machsense-ai-uap"
+version = "0.1.0"
+description = "Default template for PDM package"
+authors = [
+    {name = "Arya Gusti Pramuditya", email = "aryagusti1141@gmail.com"},
+]
+dependencies = ["numpy==2.3.5", "pandas==2.2.3", "scikit-learn==1.6.1", "matplotlib>=3.11.2", "seaborn>=0.13.2", "joblib>=1.6.0", "ipykernel>=7.4.0", "xgboost==3.5.0", "torch==2.8.0", "pytorch-tabnet==4.1.0", "rtdl-revisiting-models==0.0.2", "flask>=3.1.3"]
+requires-python = "==3.12.*"
+readme = "README.md"
+license = "MIT"
+
+
+[tool.pdm]
+distribution = false

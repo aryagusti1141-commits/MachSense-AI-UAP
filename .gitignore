@@ -1,0 +1,27 @@
+*.py[codz]
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.pdm-python
+
+# Lingkungan dan berkas lokal
+.venv/
+venv/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.log
+*.zip
+!models/tabnet_uap.zip
+__pypackages__/
+.ipynb_checkpoints/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+dist/
+build/

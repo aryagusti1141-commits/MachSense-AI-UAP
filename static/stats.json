@@ -1,0 +1,78 @@
+{
+  "splits": {
+    "latih": [
+      6000,
+      10000,
+      16000,
+      685
+    ],
+    "validasi": [
+      2000,
+      0,
+      2000,
+      45
+    ],
+    "uji": [
+      2000,
+      0,
+      2000,
+      39
+    ]
+  },
+  "ranges": {
+    "suhu_udara": [
+      295.3,
+      304.5
+    ],
+    "suhu_proses": [
+      305.7,
+      313.8
+    ],
+    "putaran": [
+      1168.0,
+      2886.0
+    ],
+    "torsi": [
+      3.8,
+      76.2
+    ],
+    "keausan": [
+      0.0,
+      253.0
+    ],
+    "selisih_suhu": [
+      7.6,
+      12.1
+    ],
+    "daya": [
+      1148.4406104462846,
+      10093.643980669667
+    ],
+    "beban_keausan": [
+      0.0,
+      16497.0
+    ],
+    "interaksi_putaran": [
+      0.0,
+      607375.0
+    ]
+  },
+  "examples": [
+    {
+      "suhu_udara": 300.8,
+      "suhu_proses": 312.0,
+      "putaran": 1443,
+      "torsi": 53.3,
+      "keausan": 151,
+      "kualitas": "M"
+    },
+    {
+      "suhu_udara": 300.7,
+      "suhu_proses": 311.9,
+      "putaran": 1399,
+      "torsi": 50.2,
+      "keausan": 222,
+      "kualitas": "L"
+    }
+  ]
+}

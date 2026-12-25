@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="runtime" content="flask" />
+    <meta
+      name="description"
+      content="Bandingkan tiga model deteksi kegagalan mesin dan simulasikan kondisi mesin dengan data AI4I 2020."
+    />
+    <title>MachSense AI</title>
+    <link rel="icon" href="images/logo.svg" />
+    <link
+      rel="preload"
+      href="vendor/manrope.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <script type="module" src="js/app.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#konten">Lewati navigasi</a>
+    <button id="veil" aria-label="Tutup menu"></button>
+    <aside id="sidebar">
+      <a class="brand" href="#Ringkasan"
+        ><img src="images/logo.svg" width="36" height="36" alt="" /><strong
+          >MachSense <em>AI</em></strong
+        ></a
+      >
+      <div class="cap">Menu utama</div>
+      <nav aria-label="Menu utama">
+        <a href="#Ringkasan"
+          ><i data-icon="LayoutDashboard"></i><span>Ringkasan</span></a
+        >
+        <a href="#Prediksi"
+          ><i data-icon="Activity"></i><span>Prediksi</span></a
+        >
+        <a href="#Evaluasi"
+          ><i data-icon="ChartColumn"></i><span>Evaluasi</span></a
+        >
+        <a href="#Dataset"><i data-icon="Database"></i><span>Dataset</span></a>
+        <a href="#Riwayat"
+          ><i data-icon="History"></i><span>Riwayat</span
+          ><small id="count"></small
+        ></a>
+      </nav>
+      <div class="sidefoot">
+        <button data-help>
+          <i data-icon="CircleHelp"></i><span>Panduan</span>
+        </button>
+        <a href="#Dataset" class="source"
+          ><i data-icon="Boxes"></i
+          ><span>AI4I 2020<small>Predictive Maintenance</small></span></a
+        >
+      </div>
+    </aside>
+    <div id="shell">
+      <header>
+        <button
+          class="icon"
+          id="menu"
+          aria-label="Buka atau tutup menu"
+          aria-controls="sidebar"
+          aria-expanded="true"
+        >
+          <i data-icon="PanelLeft"></i>
+        </button>
+        <h1>Ringkasan</h1>
+        <button id="health" aria-label="Periksa status model">
+          <b></b><span>Memuat model</span>
+        </button>
+        <button id="theme" class="icon" aria-label="Aktifkan mode gelap">
+          <i data-icon="Moon"></i>
+        </button>
+        <button id="help" class="icon" data-help aria-label="Panduan">
+          <i data-icon="CircleHelp"></i>
+        </button>
+        <div id="progress"></div>
+      </header>
+      <main id="konten" tabindex="-1">
+        <div id="loading" role="status">Menyiapkan dashboard…</div>
+        <section id="Ringkasan" hidden>
+          <div class="hero">
+            <div class="mesh"></div>
+            <div id="machine" aria-hidden="true">
+              <div class="orbit"></div>
+              <img src="images/motor.webp" alt="" fetchpriority="high" />
+            </div>
+            <div class="intro">
+              <div class="eyebrow"><i data-icon="Cpu"></i>Model utama</div>
+              <h2 id="winner"></h2>
+              <p>Average Precision validasi <strong id="ap"></strong></p>
+              <a class="btn bright" href="#Prediksi"
+                ><i data-icon="Activity"></i>Buat prediksi<i
+                  data-icon="ArrowRight"
+                ></i
+              ></a>
+            </div>
+            <button id="view" aria-label="Jelajahi motor 3D">
+              <i data-icon="Rotate3d"></i> Lihat 3D
+            </button>
+          </div>
+          <div class="row heading">
+            <h2>Performa model</h2>
+            <span class="hint"><i data-icon="Layers"></i>2.000 data uji</span>
+          </div>
+          <div class="metrics" id="kpi"></div>
+          <div class="pair">
+            <article>
+              <div class="row">
+                <h2>Average Precision</h2>
+                <div class="tabs" id="split">
+                  <button data-split="testing" aria-pressed="true">Uji</button
+                  ><button data-split="validasi" aria-pressed="false">
+                    Validasi
+                  </button>
+                </div>
+              </div>
+              <div id="bars"></div>
+              <a href="#Evaluasi" class="link"
+                >Bandingkan model <i data-icon="ArrowRight"></i
+              ></a>
+            </article>
+            <article>
+              <div class="row">
+                <h2>Deteksi kegagalan</h2>
+                <button
+                  class="icon info"
+                  data-tip="detection"
+                  aria-label="Penjelasan deteksi kegagalan"
+                >
+                  <i data-icon="Info"></i>
+                </button>
+              </div>
+              <div id="detection"></div>
+            </article>
+          </div>
+        </section>
+        <section id="Prediksi" hidden>
+          <div class="pair prediction">
+            <article>
+              <div class="row">
+                <h2>Parameter mesin</h2>
+                <button class="link" id="clear">
+                  <i data-icon="RotateCcw"></i>Reset
+                </button>
+              </div>
+              <p>Pilih contoh atau masukkan enam parameter mesin.</p>
+              <div class="examples">
+                <button class="btn" data-example="0">Normal · 8001</button
+                ><button class="btn" data-example="1">Gagal · 8027</button>
+              </div>
+              <form id="form">
+                <div class="fields" id="inputs">
+                  <label
+                    >Kualitas produk<select name="kualitas" required>
+                      <option value="L">L · Rendah</option>
+                      <option value="M" selected>M · Sedang</option>
+                      <option value="H">H · Tinggi</option>
+                    </select></label
+                  >
+                </div>
+                <p id="warning" class="warning" role="status" hidden></p>
+                <button class="btn primary" id="submit">
+                  <i data-icon="Activity"></i>Jalankan prediksi
+                </button>
+              </form>
+            </article>
+            <article aria-live="polite">
+              <div class="row">
+                <h2>Hasil prediksi</h2>
+                <button
+                  class="icon info"
+                  data-tip="score"
+                  aria-label="Tentang skor"
+                >
+                  <i data-icon="Info"></i>
+                </button>
+              </div>
+              <div id="result"></div>
+            </article>
+          </div>
+          <article>
+            <h2>Fitur hasil perhitungan</h2>
+            <div class="metrics" id="derived"></div>
+          </article>
+        </section>
+        <section id="Evaluasi" hidden>
+          <article>
+            <div class="row">
+              <h2>Perbandingan model</h2>
+              <button class="btn" id="metricsCsv">
+                <i data-icon="Download"></i>CSV
+              </button>
+            </div>
+            <p id="selection"></p>
+            <div class="scroll" id="table"></div>
+          </article>
+          <article>
+            <div class="row">
+              <h2>Matriks konfusi</h2>
+              <div class="tabs" id="modelTabs" role="group" aria-label="Pilih model untuk matriks konfusi"></div>
+            </div>
+            <div id="confusion" aria-live="polite" aria-atomic="true"></div>
+          </article>
+          <article>
+            <h2>Selisih Average Precision</h2>
+            <p>Penurunan dari validasi ke pengujian dalam poin persentase.</p>
+            <div id="gaps"></div>
+          </article>
+        </section>
+        <section id="Dataset" hidden>
+          <article>
+            <div class="row">
+              <h2>AI4I 2020 · Predictive Maintenance</h2>
+              <i data-icon="Database"></i>
+            </div>
+            <p>
+              Dataset sintetis berisi 10.000 pengamatan asli. Augmentasi hanya
+              diterapkan pada data latih.
+            </p>
+            <div class="dataset-citation">
+              <a class="btn dataset-source" target="_blank" rel="noopener noreferrer"
+                href="https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset">
+                Lihat dataset di UCI
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 4h6v6m0-6L9 15M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+                </svg>
+              </a>
+              <small>S. Matzka (2020) · UCI Machine Learning Repository ·
+                <a href="https://doi.org/10.24432/C5HS5C" target="_blank" rel="noopener noreferrer">DOI 10.24432/C5HS5C</a> ·
+                <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+              </small>
+            </div>
+            <div id="partition"></div>
+            <div class="scroll" id="splits"></div>
+          </article>
+          <article>
+            <h2>Dari 6 masukan ke 12 fitur</h2>
+            <p>
+              Lima pengukuran mesin menghasilkan empat fitur tambahan. Kualitas
+              produk dikodekan menjadi tiga indikator biner untuk L, M, dan H.
+            </p>
+            <div class="scroll" id="ranges"></div>
+          </article>
+        </section>
+        <section id="Riwayat" hidden>
+          <article>
+            <div class="row">
+              <h2>Riwayat prediksi</h2>
+              <div class="tools">
+                <button class="btn" id="download">
+                  <i data-icon="Download"></i>CSV</button
+                ><button class="btn danger" id="erase">
+                  <i data-icon="Trash2"></i>Hapus
+                </button>
+              </div>
+            </div>
+            <p id="privacy"></p>
+            <div id="history"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+    <button id="top" class="icon" aria-label="Kembali ke atas" hidden>
+      <i data-icon="ArrowUp"></i>
+    </button>
+    <dialog id="modal">
+      <div class="row">
+        <h2 id="title"></h2>
+        <button id="close" class="icon" aria-label="Tutup">
+          <i data-icon="X"></i>
+        </button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

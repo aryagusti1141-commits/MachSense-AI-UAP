@@ -1,0 +1,43 @@
+{
+    "nama_model": "XGBoost",
+    "fitur": [
+        "suhu_udara",
+        "suhu_proses",
+        "putaran",
+        "torsi",
+        "keausan",
+        "selisih_suhu",
+        "daya",
+        "beban_keausan",
+        "interaksi_putaran",
+        "kualitas_L",
+        "kualitas_M",
+        "kualitas_H"
+    ],
+    "threshold": 0.14898639917373657,
+    "ap_validasi": 0.8127296047431134,
+    "versi": "3.5.0",
+    "parameter": {
+        "max_depth": 3,
+        "learning_rate": 0.06,
+        "n_estimators": 200,
+        "scale_pos_weight": 1.0
+    },
+    "metrik_validasi": {
+        "Accuracy": 0.9905,
+        "Precision": 0.825,
+        "Recall": 0.7333333333333333,
+        "F1-Score": 0.7764705882352941,
+        "Average Precision": 0.8127296047431134
+    },
+    "confusion_matrix": [
+        [
+            1948,
+            7
+        ],
+        [
+            12,
+            33
+        ]
+    ]
+}
